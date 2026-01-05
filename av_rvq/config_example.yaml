@@ -1,0 +1,29 @@
+# Example config for AV-RVQ (adjust to your setup)
+model:
+  audio_dim: 80          # fbank dim * stack_order
+  video_dim: 512         # visual encoder output dim
+  model_dim: 256
+  hidden_dim: 256
+  num_codebooks: 4
+  codebook_size: 256
+  commitment_cost: 0.25
+  fuse: concat           # concat | add
+  dropout: 0.1
+  recon_hidden: 512
+
+dataset:
+  manifest: data/train_manifest.tsv
+  sample_rate: 25000
+  stack_order_audio: 4 # 100Hz audio / 25Hz video = 4
+  image_crop_size: 88
+  image_mean: 0.0
+  image_std: 1.0
+  image_aug: false
+  normalize_audio: false
+  modalities: [audio, video]
+
+train:
+  batch_size: 4
+  num_workers: 4
+  lr: 1.0e-4
+  epochs: 10
